@@ -1,0 +1,202 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y CONFIGURACIÓN DE COLORES
+   ========================================================================== */
+:root {
+    --bg-dark: #0d0d0d;
+    /* Negro premium profundo, evita el negro puro #000 */
+    --bg-light: #f9f9f9;
+    /* Blanco roto suave para secciones de descanso */
+    --text-dark: #111111;
+    /* Texto principal de alto contraste en fondos claros */
+    --text-muted: #767676;
+    /* Gris equilibrado que cumple normativas de accesibilidad */
+    --text-light: #ffffff;
+    /* Texto blanco puro para fondos oscuros */
+    --transition-cinema: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+}
+
+/* Reset y Suavizado de Fuentes */
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--text-light);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. TIPOGRAFÍA Y ESPACIADOS (Diseño Editorial)
+   ========================================================================== */
+h1,
+.display-5 {
+    font-weight: 200 !important;
+    /* Estilo ultra-fino de alta gama */
+    letter-spacing: -1px;
+    line-height: 1.4;
+}
+
+h2,
+h3 {
+    font-weight: 400;
+}
+
+/* Clases de espaciado de letras avanzado */
+.tracking-widest {
+    letter-spacing: 0.25em !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.tracking-wider {
+    letter-spacing: 0.15em !important;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   3. COMPONENTES Y NAVEGACIÓN
+   ========================================================================== */
+.navbar {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    /* Efecto cristalino moderno */
+}
+
+.navbar-brand {
+    font-weight: 200 !important;
+}
+
+.nav-link {
+    color: var(--text-dark) !important;
+    font-weight: 400;
+    position: relative;
+    transition: opacity 0.3s ease;
+}
+
+/* Animación de línea inferior en el menú al pasar el ratón */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 0;
+    left: 10px;
+    background-color: var(--text-dark);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: calc(100% - 20px);
+}
+
+/* ==========================================================================
+   4. GALERÍA ASIMÉTRICA PREMIUM (Efecto Exposición)
+   ========================================================================== */
+.gallery-wrapper {
+    position: relative;
+    height: 500px;
+    background-color: var(--bg-dark);
+    overflow: hidden;
+}
+
+.gallery-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-cinema);
+    opacity: 0.9;
+    /* Pequeño matiz oscuro inicial */
+}
+
+/* Comportamiento al posar el cursor en la tarjeta */
+.gallery-wrapper:hover img {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+/* Máscara de texto elegante */
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: 2.5rem;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+}
+
+.gallery-wrapper:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-overlay span {
+    color: var(--text-light);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   5. SECCIÓN BIOGRÁFICA (Fondo de Contraste Oscuro)
+   ========================================================================== */
+#sobre-mi {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+}
+
+#sobre-mi h2 {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+#sobre-mi .text-muted {
+    color: rgba(255, 255, 255, 0.7) !important;
+    /* Mayor legibilidad sobre fondo negro */
+}
+
+/* ==========================================================================
+   6. SECCIÓN CONTACTO ESTUDIO (Estilo Brutalista-Minimal)
+   ========================================================================== */
+#contacto {
+    background-color: var(--text-light);
+}
+
+/* Entradas de texto invisibles con línea inferior de alto contraste */
+.studio-input {
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid #e0e0e0 !important;
+    border-radius: 0px !important;
+    padding: 1.2rem 0.5rem !important;
+    color: var(--text-dark) !important;
+    font-weight: 400; 
+    transition: border-color 0.3s ease;
+}
+
+.studio-input::placeholder {
+    color: var(--text-muted) !important;
+    font-weight: 200;
+}
+
+/* Foco de entrada: la línea se vuelve negra sólida y se expande */
+.studio-input:focus {
+    border-bottom: 2px solid var(--text-dark) !important;
+    box-shadow: none !important;
+}
+
+/* Botón de Enviar de Alta Costura Visual */
+.btn-dark {
+    background-color: var(--bg-dark) !important;
+    color: var(--text-light) !important;
+    border: 1px solid var(--bg-dark) !important;
+    transition: all 0.3s ease-on-out;
+}
+
+.btn-dark:hover {
+    background-color: var(--text-light) !important;
+    color: var(--text-dark) !important;
+    border: 1px solid var(--bg-dark) !important;
+}
